@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:gravity="center_horizontal">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Интервальный режим"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="32dp" />
+
+    <!-- Поле: работа (сек) -->
+    <EditText
+        android:id="@+id/etWork"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Работа (сек)"
+        android:inputType="number"
+        android:text="30"
+        android:layout_marginBottom="16dp" />
+
+    <!-- Поле: отдых (сек) -->
+    <EditText
+        android:id="@+id/etRest"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Отдых (сек)"
+        android:inputType="number"
+        android:text="15"
+        android:layout_marginBottom="16dp" />
+
+    <!-- Поле: раунды -->
+    <EditText
+        android:id="@+id/etRounds"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Количество раундов"
+        android:inputType="number"
+        android:text="8"
+        android:layout_marginBottom="24dp" />
+
+    <!-- Отображение текущего состояния -->
+    <TextView
+        android:id="@+id/tvState"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Готов"
+        android:textSize="20sp"
+        android:layout_marginBottom="8dp" />
+
+    <!-- Таймер обратного отсчёта -->
+    <TextView
+        android:id="@+id/tvTimer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="00:00"
+        android:textSize="56sp"
+        android:textStyle="bold"
+        android:fontFamily="monospace"
+        android:layout_marginBottom="24dp" />
+
+    <!-- Кнопки -->
+    <Button
+        android:id="@+id/btnStartInterval"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Старт интервала"
+        android:layout_marginBottom="8dp" />
+
+    <Button
+        android:id="@+id/btnStopInterval"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Остановить" />
+
+</LinearLayout>
