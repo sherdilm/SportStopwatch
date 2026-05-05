@@ -1,25 +1,23 @@
 package com.example.sportstopwatch
 
-import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 
 class LapAdapter(
-    private var laps: List<String>  // Список кругов (каждый круг - строка)
+    private var laps: List<String>
 ) : RecyclerView.Adapter<LapAdapter.LapViewHolder>() {
 
-    // ViewHolder - хранит ссылку на TextView для одного элемента списка
     class LapViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val tvLapText: TextView = itemView.findViewById(android.R.id.text1)
+        val tvLapText: TextView = itemView as TextView
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): LapViewHolder {
-        // Создаём простой TextView для каждого элемента
-        val textView = TextView(parent.context)
-        textView.textSize = 16f
-        textView.setPadding(32, 16, 16, 16)
+        val textView = TextView(parent.context).apply {
+            textSize = 16f
+            setPadding(32, 16, 16, 16)
+        }
         return LapViewHolder(textView)
     }
 
@@ -29,9 +27,8 @@ class LapAdapter(
 
     override fun getItemCount(): Int = laps.size
 
-    // Метод для обновления данных (когда добавляется новый круг)
     fun updateLaps(newLaps: List<String>) {
         laps = newLaps
-        notifyDataSetChanged()  // Перерисовываем весь список
+        notifyDataSetChanged()
     }
 }
