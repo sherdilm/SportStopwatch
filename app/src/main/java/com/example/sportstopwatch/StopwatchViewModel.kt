@@ -14,7 +14,7 @@ class StopwatchViewModel : ViewModel() {
     private val _timeText = MutableLiveData("00:00.00")
     val timeText: LiveData<String> = _timeText
 
-    // ИСПРАВЛЕНО: используем List<String> вместо MutableList<String>
+    // Используем List<String> вместо MutableList<String>
     private val _laps = MutableLiveData<List<String>>(emptyList())
     val laps: LiveData<List<String>> = _laps
 
@@ -37,15 +37,6 @@ class StopwatchViewModel : ViewModel() {
             e.printStackTrace()
             "00:00.00"
         }
-    }
-
-    // === Форматирование времени со знаком (+/-) для отставания ===
-    private fun formatDifference(millis: Int): String {
-        val sign = if (millis >= 0) "+" else ""
-        val absolute = kotlin.math.abs(millis)
-        val seconds = absolute / 1000
-        val centiseconds = (absolute % 1000) / 10
-        return String.format("%s%02d.%02d", sign, seconds, centiseconds)
     }
 
     // === Запуск секундомера ===
@@ -93,9 +84,9 @@ class StopwatchViewModel : ViewModel() {
         }
     }
 
-    // === ДОБАВИТЬ КРУГ (ОСОБЫЙ ФОРМАТ + РАБОТАЕТ НА ПАУЗЕ) ===
+    // === ДОБАВИТЬ КРУГ (БЕЗ ЭМОДЗИ, РАБОТАЕТ НА ПАУЗЕ) ===
     fun addLap() {
-        // ИСПРАВЛЕНО: проверяем, что было хоть какое-то время (можно добавлять на паузе)
+        // Проверяем, что было хоть какое-то время (можно добавлять на паузе)
         if (timeInMillis == 0 && lastLapTime == 0) return
 
         viewModelScope.launch {
@@ -120,19 +111,19 @@ class StopwatchViewModel : ViewModel() {
                 val currentLapFormatted = formatTime(currentLapTime)
                 val totalTimeFormatted = formatTime(currentTotalTime)
 
-                // ОСОБЫЙ ФОРМАТ КРУГА
+                // ФОРМАТ КРУГА БЕЗ ЭМОДЗИ
                 val lapText = when {
                     lapCounter == 0 -> {
-                        "🏁 Круг №$currentLapCounter: $currentLapFormatted (всего $totalTimeFormatted)"
+                        "Круг №$currentLapCounter: $currentLapFormatted (всего $totalTimeFormatted)"
                     }
                     difference > 0 -> {
-                        "⏱️ Круг №$currentLapCounter: $currentLapFormatted (всего $totalTimeFormatted, медленнее на ${formatTime(difference)})"
+                        "Круг №$currentLapCounter: $currentLapFormatted (всего $totalTimeFormatted, медленнее на ${formatTime(difference)})"
                     }
                     difference < 0 -> {
-                        "⚡ Круг №$currentLapCounter: $currentLapFormatted (всего $totalTimeFormatted, быстрее на ${formatTime(-difference)})"
+                        "Круг №$currentLapCounter: $currentLapFormatted (всего $totalTimeFormatted, быстрее на ${formatTime(-difference)})"
                     }
                     else -> {
-                        "🔄 Круг №$currentLapCounter: $currentLapFormatted (всего $totalTimeFormatted)"
+                        "Круг №$currentLapCounter: $currentLapFormatted (всего $totalTimeFormatted)"
                     }
                 }
 

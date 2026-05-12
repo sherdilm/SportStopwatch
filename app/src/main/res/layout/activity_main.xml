@@ -63,7 +63,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:layout_marginBottom="24dp">
+            android:layout_marginBottom="16dp">
 
             <Button
                 android:id="@+id/btnLap"
@@ -78,6 +78,16 @@
                 android:layout_height="wrap_content"
                 android:text="Очистить круги" />
         </LinearLayout>
+
+        <!-- ===== СЧЁТЧИК КРУГОВ (ДОБАВЛЕН) ===== -->
+        <TextView
+            android:id="@+id/tvLapCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Кругов: 0"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp" />
 
         <!-- Заголовок списка кругов -->
         <TextView

@@ -15,6 +15,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var viewModel: StopwatchViewModel
     private lateinit var lapAdapter: LapAdapter
     private lateinit var rvLaps: RecyclerView
+    private lateinit var tvLapCount: TextView  // ← ДОБАВЛЕНО
     private lateinit var historyHelper: HistoryHelper
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -36,8 +37,9 @@ class MainActivity : AppCompatActivity() {
         val btnOpenInterval = findViewById<Button>(R.id.btnOpenInterval)
         val btnOpenHistory = findViewById<Button>(R.id.btnOpenHistory)
 
-        // Находим TextView с временем
+        // Находим TextView с временем и счётчиком кругов
         val tvTime = findViewById<TextView>(R.id.tvTime)
+        tvLapCount = findViewById(R.id.tvLapCount)  // ← ДОБАВЛЕНО
 
         // Настраиваем RecyclerView для кругов
         rvLaps = findViewById(R.id.rvLaps)
@@ -50,9 +52,10 @@ class MainActivity : AppCompatActivity() {
             tvTime.text = time
         }
 
-        // === Наблюдаем за изменением списка кругов ===
+        // === Наблюдаем за изменением списка кругов (ОБНОВЛЕНО) ===
         viewModel.laps.observe(this) { lapsList ->
             lapAdapter.updateLaps(lapsList)
+            tvLapCount.text = "Кругов: ${lapsList.size}"  // ← ДОБАВЛЕНО
         }
 
         // === Обработчики кнопок ===
@@ -94,7 +97,6 @@ class MainActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
-        // ВРЕМЕННО: показываем сообщение вместо открытия истории
         btnOpenHistory.setOnClickListener {
             val intent = Intent(this, HistoryActivity::class.java)
             startActivity(intent)
